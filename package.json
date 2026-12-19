@@ -14,13 +14,13 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "lint:ci": "biome ci .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "cf workers types && tsc --noEmit",
     "secretlint": "secretlint \"**/*\"",
     "lint-staged": "lint-staged",
-    "deploy": "bun run build && wrangler deploy",
-    "upload": "bun run build && wrangler versions upload",
+    "deploy": "bun run build && cf deploy --prebuilt --mode production --force",
+    "upload": "bun run build && cf workers versions create --prebuilt --mode production",
     "preview": "bun run build && vite preview",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts",
+    "cf-typegen": "cf workers types",
     "format": "biome format --write .",
     "prepare": "node .husky/install.mjs"
   },
@@ -49,19 +49,19 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.14",
-    "@cloudflare/vite-plugin": "^1.56.0",
+    "@cloudflare/vite-plugin": "^2.0.3",
     "@secretlint/secretlint-rule-preset-recommend": "^13.0.5",
     "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^26.6.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "cf": "^1.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.5.1",
     "secretlint": "^13.0.5",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
-    "vite": "^8.3.0",
-    "wrangler": "^4.135.0"
+    "vite": "^8.3.0"
   }
 }

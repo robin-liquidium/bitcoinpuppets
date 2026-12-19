@@ -19,6 +19,11 @@
     },
     "allowImportingTsExtensions": true
   },
-  "include": ["**/*.ts", "**/*.tsx", "src/routeTree.gen.ts"],
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".cloudflare/types",
+    "src/routeTree.gen.ts"
+  ],
   "exclude": ["node_modules"]
 }
