@@ -16,8 +16,6 @@ export default defineConfig(({ mode }) => ({
     env: {
       GEMINI_API_KEY: bindings.secret(),
       MAGIC_EDEN_API_KEY: bindings.secret(),
-      // Declared secrets are required on deploy, and undeclared ones in
-      // .dev.vars are ignored. These optional ones are for local testing only.
       ...(mode === "development" && {
         IMAGE_PROVIDER: bindings.secret(),
         OPENAI_API_KEY: bindings.secret(),

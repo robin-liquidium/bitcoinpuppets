@@ -126,6 +126,7 @@ Bitcoin Puppets is a community-led hub for the Bitcoin Puppets Ordinals collecti
 
 - Secretlint runs on every commit; avoid committing API keys.
 - Use `.dev.vars` for local Worker secrets (do not commit).
+- Declare every secret in `cloudflare.config.ts`: `cf` ignores undeclared ones in `.dev.vars` and requires declared ones on deploy. Put optional local-only secrets in the `development` block.
 
 ## Editor/Assistant Rules
 
