@@ -26,7 +26,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
-# wrangler files
+# cloudflare files
+.cloudflare
 .wrangler
 .dev.vars*
 

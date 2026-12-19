@@ -7,12 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": [
-      "**",
-      "!cloudflare-env.d.ts",
-      "!src/routeTree.gen.ts",
-      "!src/data/collections/*.json"
-    ]
+    "includes": ["**", "!src/routeTree.gen.ts", "!src/data/collections/*.json"]
   },
   "formatter": {
     "enabled": true,

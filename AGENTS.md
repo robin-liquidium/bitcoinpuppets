@@ -11,7 +11,7 @@ Bitcoin Puppets is a community-led hub for the Bitcoin Puppets Ordinals collecti
 - TypeScript (strict)
 - Tailwind CSS v4
 - Vite with `@cloudflare/vite-plugin`
-- Cloudflare Workers + `wrangler.jsonc`
+- Cloudflare Workers, configured in `cloudflare.config.ts` and deployed with the `cf` CLI
 - Bun for package management
 
 ## Build, Lint, Test Commands
@@ -21,7 +21,7 @@ Bitcoin Puppets is a community-led hub for the Bitcoin Puppets Ordinals collecti
 - `bun run dev` — Vite development server in the Workers runtime.
 - `bun run build` — TanStack Start client and Worker production build.
 - `bun run preview` — Build and preview inside Cloudflare `workerd`.
-- `bun run deploy` — Build and deploy with Wrangler.
+- `bun run deploy` — Build and deploy with `cf`.
 - `bun run upload` — Build and upload a Worker version without deploying it.
 
 ### Linting, Formatting, Type Checks
@@ -30,7 +30,7 @@ Bitcoin Puppets is a community-led hub for the Bitcoin Puppets Ordinals collecti
 - `bun run format` — Biome formatter across the repo.
 - `bun run typecheck` — `tsc --noEmit` strict type check.
 - `bun run secretlint` — Secretlint scan across the repo.
-- `bun run cf-typegen` — Generate Cloudflare environment types to `cloudflare-env.d.ts`.
+- `bun run cf-typegen` — Generate Cloudflare types into `.cloudflare/types` (not committed; `typecheck` does this too).
 
 ### Single-File / Targeted Runs
 
